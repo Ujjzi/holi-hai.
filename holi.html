@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Holi 2026 • Ujjwal Mishra</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600;700&display=swap');
+
+html { scroll-behavior: smooth; }
+
+body{
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(-45deg,#ff006e,#8338ec,#3a86ff,#ffbe0b);
+    background-size:400% 400%;
+    animation:gradientMove 18s ease infinite;
+    overflow-x:hidden;
+    color:white;
+}
+
+@keyframes gradientMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.holi-title{
+    font-family:'Playfair Display',serif;
+    background:linear-gradient(90deg,#fff,#ffe066,#ffffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.glass{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(20px);
+    border:1px solid rgba(255,255,255,0.15);
+}
+
+canvas{
+    position:absolute;
+    inset:0;
+    mix-blend-mode:screen;
+}
+
+.quote-card{
+    transition:.4s ease;
+}
+.quote-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 0 40px rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="relative min-h-screen flex items-center justify-center text-center px-6">
+
+<canvas id="canvas"></canvas>
+
+<div class="relative z-10 max-w-4xl">
+<div class="glass inline-block px-6 py-2 rounded-full text-sm tracking-widest mb-8">
+HOLI 2026 • DELHI
+</div>
+
+<h1 class="holi-title text-[4.5rem] md:text-[7rem] font-bold leading-none">
+HAPPY<br>HOLI
+</h1>
+
+<p class="mt-8 text-2xl md:text-3xl font-light">
+from <span class="font-semibold text-yellow-200">UJJWAL MISHRA</span>
+</p>
+
+<p class="mt-12 text-white/70 text-sm tracking-wider">
+Move your mouse to spread colors ✨
+</p>
+</div>
+</section>
+
+<!-- QUOTE SECTION -->
+<section class="py-24 px-6 flex justify-center">
+<div class="quote-card glass max-w-3xl p-12 rounded-3xl text-center">
+<p class="text-3xl md:text-4xl leading-relaxed font-light">
+“रंगों की तरह आपका जीवन भी खुशियों, प्रेम और नई उम्मीदों से भर जाए।
+इस होली हर दुख धुल जाए और हर सपना साकार हो।”
+</p>
+
+<div class="mt-10 text-xl font-semibold tracking-wider text-yellow-200">
+— उज्ज्वल मिश्रा
+</div>
+</div>
+</section>
+
+<script>
+/* Canvas Color Splash */
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+
+let w,h,particles=[];
+function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;}
+resize();
+window.onresize=resize;
+
+class P{
+constructor(x,y,c,vx,vy,s,l){
+this.x=x;this.y=y;this.c=c;this.vx=vx;this.vy=vy;this.s=s;this.l=l;}
+update(){
+this.x+=this.vx;
+this.y+=this.vy;
+this.vy+=0.03;
+this.l--;
+}
+draw(){
+ctx.globalAlpha=this.l/80;
+ctx.fillStyle=this.c;
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.s,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function splash(x,y,count=8){
+for(let i=0;i<count;i++){
+let angle=Math.random()*Math.PI*2;
+let speed=Math.random()*3;
+particles.push(new P(
+x,y,
+`hsl(${Math.random()*360},100%,65%)`,
+Math.cos(angle)*speed,
+Math.sin(angle)*speed,
+Math.random()*5+2,
+80
+));
+}
+}
+
+function animate(){
+ctx.fillStyle="rgba(0,0,0,0.08)";
+ctx.fillRect(0,0,w,h);
+particles.forEach((p,i)=>{
+p.update();p.draw();
+if(p.l<=0)particles.splice(i,1);
+});
+requestAnimationFrame(animate);
+}
+animate();
+
+canvas.onmousemove=e=>splash(e.clientX,e.clientY,6);
+canvas.onclick=e=>splash(e.clientX,e.clientY,60);
+</script>
+
+</body>
+</html>
